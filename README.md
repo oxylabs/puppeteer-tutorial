@@ -9,6 +9,7 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+- [What is Puppeteer?](#what-is-puppeteer)
 - [Controlling the browsers programmatically](#controlling-the-browsers-programmatically)
 - [Installation](#installation)
 - [Getting started with Puppeteer](#getting-started-with-puppeteer)
@@ -16,6 +17,23 @@
 - [Scraping multiple elements](#scraping-multiple-elements)
 - [Scraping a hotel listing page](#scraping-a-hotel-listing-page)
 - [Summary](#summary)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Puppeteer?
+
+Puppeteer is a Node.js library that drives Chrome or Chromium through the DevTools Protocol. It
+runs headless by default — the browser starts, loads pages and runs their JavaScript without ever
+drawing a window — and exposes the page as an object you can query, click and screenshot.
+
+That matters for scraping because a growing share of pages build their content in the browser. An
+HTTP client receives the shell of such a page and nothing else; Puppeteer receives the page after
+its scripts have run, so `page.$eval` and `page.$$` see the same DOM a person would. Python
+developers are not shut out: Pyppeteer, an unofficial port covered below, bundles Chromium and
+mirrors the same API on top of `asyncio`.
 
 ## Controlling the browsers programmatically
 
@@ -370,3 +388,58 @@ You should be able to see a JSON object printed on the console.
 ## Summary
 
 To get more detailed information, take a look at the official [Puppeteer documentation](https://pptr.dev/).
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Headless browsing | Launching Chromium and loading a page with no visible window |
+| Single element extraction | One value read with `page.$eval` and a CSS selector |
+| Repeated elements | A loop over `page.$$` collecting every matching node on the page |
+| Listing pages | A hotel listing reduced to structured rows of name, price and rating |
+| Screenshots | A rendered page captured as an image, useful for checking what loaded |
+| The Python route | The same scripts written with Pyppeteer, for teams not on Node.js |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Puppeteer, Playwright or Selenium — which should I use?
+
+All three drive a real browser. Puppeteer is the smallest and most direct if you are on Node.js and targeting Chromium. Playwright adds Firefox and WebKit plus a cleaner waiting model. Selenium is the oldest and has the widest language support. The scraping logic in this tutorial transfers between all three with small syntax changes.
+
+### Can I use Puppeteer from Python?
+
+Through Pyppeteer, an unofficial port that bundles its own Chromium and uses `asyncio`. The first section of this tutorial puts the JavaScript and Python versions of the same script side by side. For new Python projects, Playwright's official Python bindings are the better-maintained option.
+
+### How do I run Puppeteer through a proxy?
+
+Pass `--proxy-server=host:port` in the `args` array when launching, then call `page.authenticate()` with the username and password. [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877) both work this way; the [proxy integration guide](https://github.com/oxylabs/puppeteer-proxy-integration-js) has a complete example.
+
+### Why is my Puppeteer scraper slow?
+
+Usually because every run starts a fresh browser and loads every asset. Reuse one browser instance across pages, keep it headless, and intercept requests to drop images, fonts and analytics scripts you never read. Waiting on a specific selector rather than on `networkidle` also cuts several seconds per page.
+
+### When is a headless browser the wrong tool?
+
+When the data is already in the HTML the server sends. A browser costs memory and seconds per page, so for server-rendered pages a plain HTTP request plus a parser is far cheaper. [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877) is the middle ground: it renders JavaScript where a page needs it and returns finished HTML or parsed JSON, without you running browsers yourself.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877)
+- [Puppeteer proxy integration](https://github.com/oxylabs/puppeteer-proxy-integration-js) — routing Puppeteer traffic through a proxy
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877) and [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=puppeteer-tutorial&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
